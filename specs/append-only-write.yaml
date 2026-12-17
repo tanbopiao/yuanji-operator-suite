@@ -1,0 +1,20 @@
+operator_id: yuanji.append-only-write
+version: 1.0.0
+name: 只增不覆盖写入
+description: 对已归档记录只允许追加新版本，禁止修改或删除既有版本。
+inputs:
+  store: 版本化存储（key 到版本列表的映射）
+  key: string
+  payload: 任意可序列化数据
+outputs:
+  record: 追加后的新版本记录（含序号与内容哈希）
+preconditions:
+  - store 已初始化且可追加
+invariants:
+  - 写入后，既有历史版本与写入前逐字节一致
+  - 新版本序号严格递增
+idempotent: false
+tests:
+  - 同一 key 二次写入后，旧版本仍可原样读出
+  - 对写入前后的存储快照做差集，差异仅限新增条目
+reference_implementation: implementations/append_only_write.py

@@ -1,0 +1,20 @@
+operator_id: yuanji.bidirectional-sync
+version: 1.0.0
+name: 双向同步
+description: 本地与远端两份状态互相同步：先对账差异，再按新者胜合并，全程留痕。
+inputs:
+  local: 本地状态（key 到带时间戳记录的映射）
+  remote: 远端状态（同结构）
+outputs:
+  merged: 合并后的状态
+  changes: 本次同步的变更留痕（来源方向与键）
+preconditions:
+  - 两端记录均含 updated_at 时间戳
+invariants:
+  - 同步后两端对同一键的值一致
+  - 每次变更可追溯来源方向
+idempotent: true
+tests:
+  - 重复同步不产生重复变更
+  - 两端各自的新键在同步后互相可见
+reference_implementation: implementations/bidirectional_sync.py

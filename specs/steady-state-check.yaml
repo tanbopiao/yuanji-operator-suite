@@ -1,0 +1,19 @@
+operator_id: yuanji.steady-state-check
+version: 1.0.0
+name: 稳态运行检查
+description: 对系统当前状态做健康检查，判定是否处于稳态；异常路径如实上报，不静默修补。
+inputs:
+  checks: 检查项列表（每项含 name 与 ok 布尔值）
+outputs:
+  is_steady: boolean（全部检查项通过则为稳态）
+  failed: 未通过的检查项名列表
+preconditions:
+  - checks 非空
+invariants:
+  - 判定只由检查项结果决定，不依赖外部背书
+  - 同一输入必得同一判定（确定性）
+idempotent: true
+tests:
+  - 任一检查项为假则判定非稳态
+  - 全部通过则判定稳态且 failed 为空
+reference_implementation: implementations/steady_state_check.py

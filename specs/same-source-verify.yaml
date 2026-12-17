@@ -1,0 +1,20 @@
+operator_id: yuanji.same-source-verify
+version: 1.0.0
+name: 同源校验
+description: 以基准指纹比对内容哈希，判定材料是否来自同一正本。
+inputs:
+  content: 待校验内容（字符串）
+  baseline_fingerprint: 基准指纹（SHA-256 十六进制串）
+outputs:
+  is_same_source: boolean
+  fingerprint: 本次计算的指纹
+preconditions:
+  - baseline_fingerprint 来自可信渠道的预先登记
+invariants:
+  - 相同输入必得相同指纹（确定性）
+  - 校验过程不修改任何输入
+idempotent: true
+tests:
+  - 内容改动一个字符，指纹必然不同
+  - 同一内容重复校验，结果一致
+reference_implementation: implementations/same_source_verify.py

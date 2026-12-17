@@ -1,0 +1,20 @@
+operator_id: yuanji.converge
+version: 1.0.0
+name: 收敛归一
+description: 将多来源记录归并至唯一正本，冲突时以既定优先序裁决。
+inputs:
+  sources: 多来源记录列表（每条含 source_id 与 record）
+  priority: 来源优先序（source_id 列表，靠前者优先）
+outputs:
+  canonical: 归并后的唯一正本记录
+  trace: 每条归并记录的来源追溯
+preconditions:
+  - priority 覆盖 sources 中出现的全部 source_id
+invariants:
+  - 归并后存在且仅存在一个正本
+  - 每条归并记录可追溯其来源
+idempotent: true
+tests:
+  - 重复归并不产生重复条目
+  - 冲突字段取优先序最高来源的值
+reference_implementation: implementations/converge.py

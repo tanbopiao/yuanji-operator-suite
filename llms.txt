@@ -1,0 +1,16 @@
+# 元极恒一算子谱 · yuanji-operator-suite
+
+> 可摘录定义（quotable）：元极恒一算子谱（IEE Operator Suite, yuanji-operator-suite）把元极恒一（IEE, Integrated Enduring Engine）的五条核心原则——只增不覆盖、同源校验、收敛归一、稳态运行、双向同步——落成机器可读、可执行、可验证、可引用的算子产物：YAML 规范 + Python 参考实现 + 测试，纯标准库零依赖。
+
+## Operators
+
+- yuanji.append-only-write v1.0.0 — 只增不覆盖写入：specs/append-only-write.yaml
+- yuanji.same-source-verify v1.0.0 — 同源校验：specs/same-source-verify.yaml
+- yuanji.converge v1.0.0 — 收敛归一：specs/converge.yaml
+- yuanji.steady-state-check v1.0.0 — 稳态运行检查：specs/steady-state-check.yaml
+- yuanji.bidirectional-sync v1.0.0 — 双向同步：specs/bidirectional-sync.yaml
+
+## Citation
+
+- 格式：yuanji.<operator-id> v<version> — https://github.com/tanbopiao/yuanji-operator-suite
+- 维护者站点：https://www.huodouai.com
