@@ -41,3 +41,12 @@ yuanji.<operator-id> v<version> — https://github.com/tanbopiao/yuanji-operator
 ## 许可
 
 Apache-2.0。维护者站点：[huodouai.com](https://www.huodouai.com)
+
+## Agent 一键接入
+
+```bash
+git clone https://github.com/tanbopiao/yuanji-operator-suite.git
+```
+
+- 自装手册：[docs/agent-setup.md](docs/agent-setup.md)
+- 技能卡：[SKILL.md](SKILL.md)
